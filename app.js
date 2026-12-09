@@ -21,7 +21,7 @@ const fmt = iso => {
 };
 const toLocalInput = iso => { const d = new Date(iso); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,16); };
 
-// ---------- Auth (email OTP: works inside the Home Screen app) ----------
+// ---------- Auth (email + password) ----------
 async function init() {
   const { data } = await db.auth.getSession();
   data.session ? start(data.session.user) : showLogin();
@@ -29,18 +29,12 @@ async function init() {
 }
 function showLogin() { $('login').classList.remove('hidden'); ['app','fab'].forEach(i => $(i).classList.add('hidden')); }
 
-$('emailForm').onsubmit = async e => {
+$('loginForm').onsubmit = async e => {
   e.preventDefault();
-  $('loginMsg').textContent = 'Sending code…';
-  const { error } = await db.auth.signInWithOtp({ email: $('email').value.trim() });
+  $('loginMsg').textContent = 'Signing in…';
+  const { data, error } = await db.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
   if (error) { $('loginMsg').textContent = error.message; return; }
-  $('emailForm').classList.add('hidden'); $('codeForm').classList.remove('hidden');
-  $('loginMsg').textContent = 'Check your email for the 6-digit code.';
-};
-$('codeForm').onsubmit = async e => {
-  e.preventDefault();
-  const { data, error } = await db.auth.verifyOtp({ email: $('email').value.trim(), token: $('code').value.trim(), type: 'email' });
-  if (error) { $('loginMsg').textContent = error.message; return; }
+  $('loginMsg').textContent = '';
   start(data.user);
 };
 $('signOut').onclick = () => db.auth.signOut();
