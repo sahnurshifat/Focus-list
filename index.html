@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FocusList</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b4be1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FocusList">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="login" class="center hidden">
+  <div class="card login">
+    <h1>FocusList</h1>
+    <p class="muted">One task at a time.</p>
+    <form id="emailForm"><input id="email" type="email" placeholder="you@email.com" required autocomplete="email"><button class="btn">Send code</button></form>
+    <form id="codeForm" class="hidden"><input id="code" inputmode="numeric" placeholder="6-digit code" required autocomplete="one-time-code"><button class="btn">Sign in</button></form>
+    <p id="loginMsg" class="muted"></p>
+  </div>
+</section>
+
+<main id="app" class="hidden">
+  <header>
+    <div><h1 id="greet">Good morning!</h1><p class="muted">Here's what needs your attention.</p></div>
+    <button id="bellBtn" class="ghost" title="Enable reminders">🔔 Enable reminders</button>
+  </header>
+  <p id="iosHint" class="hint hidden">To get reminders on iPhone: tap Share → Add to Home Screen, then open FocusList from your Home Screen.</p>
+  <section class="stats">
+    <div class="stat red"><b id="sOver">0</b><span>Overdue</span></div>
+    <div class="stat orange"><b id="sToday">0</b><span>Due today</span></div>
+    <div class="stat blue"><b id="sUp">0</b><span>Upcoming</span></div>
+    <div class="stat green"><b id="sDone">0</b><span>Completed</span></div>
+  </section>
+  <section id="next" class="next hidden"></section>
+  <div class="tabs" id="tabs">
+    <button data-f="all" class="on">All</button><button data-f="overdue">Overdue</button><button data-f="today">Today</button><button data-f="upcoming">Upcoming</button>
+  </div>
+  <div id="list"></div>
+  <button id="signOut" class="link">Sign out</button>
+</main>
+
+<button id="fab" class="fab hidden" aria-label="Add task">+</button>
+<dialog id="sheet">
+  <form id="taskForm" method="dialog">
+    <h2 id="sheetTitle">New task</h2>
+    <input id="fTitle" placeholder="Task title" required>
+    <textarea id="fDesc" placeholder="Description (optional)" rows="2"></textarea>
+    <label>Due <input id="fDue" type="datetime-local"></label>
+    <label>Remind me <select id="fRem"><option value="">No reminder</option><option value="0">At due time</option><option value="15">15 min before</option><option value="60">1 hour before</option><option value="1440">1 day before</option></select></label>
+    <input id="fTag" placeholder="Tag (e.g. Client Work)">
+    <div class="row"><button type="button" id="cancel" class="ghost">Cancel</button><button class="btn" id="save">Save task</button></div>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
