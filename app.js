@@ -1,7 +1,7 @@
 // ====== CONFIG: paste your values from Supabase ======
 const SUPABASE_URL = 'https://ajihjlvfwfafrwlckcsv.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFqaWhqbHZmd2ZhZnJ3bGNrY3N2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3ODM5NTksImV4cCI6MjExMjM1OTk1OX0.f6GeZC_eZm0BpCm7lAK3PxdaJ4CE4RuPe9fz5ZH1nPo';
-const VAPID_PUBLIC_KEY = 'YOUR-VAPID-PUBLIC-KEY';
+const VAPID_PUBLIC_KEY = 'BJ5CA6pMH3HtqEqlqu-hLT-RZ_rjfwa7s4IgqntNoVNLutyS94jn_HONC4NjgVlqXdUZbp0wikkzZCTIbQJToDY';
 // =====================================================
 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
